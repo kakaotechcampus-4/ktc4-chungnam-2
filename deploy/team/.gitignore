@@ -1,0 +1,5 @@
+.env
+env/*.env
+backups/
+deploy-history.log
+.load-places.generated.sh
