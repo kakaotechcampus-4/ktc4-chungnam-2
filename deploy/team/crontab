@@ -1,0 +1,8 @@
+# crontab /srv/pingo/app/deploy/team/crontab   (서버 시간대 Asia/Seoul)
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+30 3 * * * /srv/pingo/app/deploy/team/run.sh python -m maintenance.run >>/srv/pingo/logs/maintenance.log 2>&1
+0 4 * * * /srv/pingo/app/deploy/team/backup.sh >>/srv/pingo/logs/backup.log 2>&1
+*/5 * * * * /srv/pingo/app/deploy/team/run.sh python -m agent.tick >>/srv/pingo/logs/agent-tick.log 2>&1
+# 오래된 빌드 캐시 정리(매주). 이전 버전 이미지는 지우지 않는다 — 롤백에 쓴다
+0 5 * * 0 docker builder prune -f --filter until=336h >>/srv/pingo/logs/prune.log 2>&1
